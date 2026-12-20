@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf3f4">
+  <title>Whitelake — Mongolian Phrase Match</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app" aria-label="Whitelake Mongolian phrase game">
+    <section id="menu" class="screen menu">
+      <header class="menu-header">
+        <span class="brand">Whitelake</span>
+        <h1>Choose a game</h1>
+        <p>Mongolian phrase match</p>
+      </header>
+      <div id="games" class="game-grid" aria-label="Available games"></div>
+    </section>
+
+    <section id="quiz" class="screen quiz" hidden>
+      <header class="game-header">
+        <button id="back" class="back" type="button" aria-label="Return to games"><span aria-hidden="true">‹</span> Games</button>
+        <h1 id="game-title" tabindex="-1"></h1>
+        <button id="data-button" class="back data-button" type="button" aria-haspopup="dialog" aria-controls="data-view">Data</button>
+      </header>
+      <div class="prompt-card">
+        <p class="prompt-label">Choose the Mongolian translation</p>
+        <h2 id="prompt" tabindex="-1"></h2>
+      </div>
+      <div id="answers" class="answers" aria-label="Answer choices"></div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section id="result" class="screen result" hidden>
+      <div class="result-card">
+        <p id="result-title" class="result-title"></p>
+        <h1 id="result-heading" tabindex="-1">Game complete</h1>
+        <p class="score-label">Final score</p>
+        <p id="score" class="score" aria-live="polite"></p>
+        <div class="result-actions">
+          <button type="button" id="replay" class="primary">Play again</button>
+          <button type="button" id="home" class="secondary">Choose another game</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="data-view" class="data-view" aria-labelledby="data-title">
+    <header class="data-header">
+      <div class="data-heading">
+        <h2 id="data-title"></h2>
+        <p id="data-count"></p>
+      </div>
+      <button id="data-close" class="data-close" type="button" aria-label="Close data" autofocus>×</button>
+    </header>
+    <iframe id="data-frame" title="Game phrase data" sandbox=""></iframe>
+  </dialog>
+  <noscript>This game requires JavaScript to be enabled.</noscript>
+</body>
+</html>
